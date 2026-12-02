@@ -1,24 +1,31 @@
-# Mensageiro Java (Sockets) 📨🔌
+# Mensageiro C# (Sockets)
 
-Projeto Java de um serviço de mensagens para troca de informações entre os participantes do chat, usado para a criação de relatórios de análise de conformidade das empresas com os padrões de sustentabilidade. Este sistema permite a comunicação entre agentes públicos localizados em diferentes localidades para compartilhar dados e insights sobre as empresas fiscalizadas.
+Aplicação desktop WinForms em **C# / .NET** para troca de mensagens e relatórios entre equipes de inspeção ambiental (APS UNIP). O chat usa sockets TCP em localhost; relatórios são gravados em texto.
 
-## Funcionalidades ✅
+## Funcionalidades
 
-- **Chat em Tempo Real:** O sistema fornece um chat em tempo real que permite que os agentes públicos conversem entre si, compartilhem informações e discutam análises.
-- **Criação de Relatórios:** Os participantes do chat podem colaborar na criação de relatórios de análise das empresas. Isso ajuda a avaliar se as empresas estão seguindo os padrões de sustentabilidade estabelecidos.
-- **Troca de Dados:** Os agentes podem compartilhar dados relevantes, documentos e insights sobre as empresas fiscalizadas, facilitando a tomada de decisões informadas.
+- **Chat em tempo real** entre múltiplos clientes no mesmo computador
+- **Criação de relatórios** enviados ao servidor via socket e salvos em disco
+- **Leitura de relatórios** já gerados a partir de `C:\Relatorios`
 
-## Requisitos 📝
+## Stack
 
-- Ambiente de desenvolvimento Java de sua preferência
+- C# / .NET 10 (Windows)
+- WinForms
+- `TcpListener` / `TcpClient` (portas `54320` chat e `54321` relatórios)
 
-## Aviso ❗
+## Estrutura
 
-Este projeto foi desenvolvido como parte de uma atividade acadêmica e visa demonstrar o uso de tecnologias de autenticação por impressão digital. O código fonte e o README são fornecidos "como estão", sem garantias de adequação a um propósito específico ou garantia de funcionamento sem erros. Os desenvolvedores não são responsáveis por quaisquer problemas ou consequências decorrentes do uso deste software.
+- `src/Mensageiro.App` — interface WinForms
+- `src/Mensageiro.Core` — servidor TCP, protocolo e modelo de relatório
+- `APS_5_SOCKETS.sln` — solution
+
+## Requisitos
+
+- [.NET SDK](https://dotnet.microsoft.com/download) 9 ou 10 (Windows)
+- Windows (WinForms)
 
 ## Como rodar
-
-Requisito: JDK instalado (`java` e `javac` no terminal).
 
 ### 1. Abrir a pasta do projeto no PowerShell
 
@@ -26,30 +33,33 @@ Requisito: JDK instalado (`java` e `javac` no terminal).
 cd caminho\para\APS_5_SOCKETS
 ```
 
-### 2. Compilar (só precisa fazer uma vez, ou depois de alterar o código)
+### 2. Compilar / restaurar
 
 ```powershell
-New-Item -ItemType Directory -Force -Path bin | Out-Null
-javac -encoding UTF-8 -d bin (Get-ChildItem -Recurse src\*.java).FullName
+dotnet build
 ```
 
 ### 3. Abrir o primeiro chat
 
 ```powershell
-java -cp bin view.abertura
+dotnet run --project src/Mensageiro.App
 ```
 
-Na tela inicial, clique em **Abrir Chat** e informe um nome de usuário.
+Na tela inicial, clique em **Abrir Chat** e informe um nome de usuário. Essa instância sobe o servidor se as portas estiverem livres.
 
-### 4. Abrir o segundo chat (outra pessoa / outro lado da conversa)
+### 4. Abrir o segundo chat
 
 Abra **outra** janela do PowerShell e rode de novo:
 
 ```powershell
 cd caminho\para\APS_5_SOCKETS
-java -cp bin view.abertura
+dotnet run --project src/Mensageiro.App
 ```
 
 Clique em **Abrir Chat** e use um **nome diferente**.
 
-Pronto: as duas janelas conversam entre si no mesmo computador (`127.0.0.1`, portas `54320` e `54321`). Relatórios gerados ficam em `C:\Relatorios`.
+As duas janelas conversam em `127.0.0.1`. Relatórios ficam em `C:\Relatorios`.
+
+## Aviso
+
+Projeto acadêmico, fornecido "como está", sem garantias de adequação a um propósito específico.
